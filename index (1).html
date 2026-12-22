@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Информатика жобалары</title>
+<meta name="claude:search" content="8–9-сынып оқушыларының информатикадан зерттеу жобасын қадамдап жүргізетін сайт. Оқушы тақырып таңдайды, жоба паспортын және зерттеу күнделігін толтырады, мұғалім канбан-тақта мен рубриканы қолданады. Сары, ақ және қою көк түсті, бес сатылы жол суреті бар. Student research project guide, kanban, rubric.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12182a);--ink:light-dark(#16213a,#f2f4fa);--mut:light-dark(#525c74,#b3bbcf);--sun:light-dark(#ffd23f,#ffd23f);--soft:light-dark(#fff4cc,#232b42);--line:light-dark(#cdd2de,#46506b);--red:light-dark(#c9301c,#ff8d78);--card:light-dark(#fff,#1b2338)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+header{background:#16213a;color:#fff}
+header nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:auto;padding:6px 16px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;min-height:44px}
+nav a[aria-current]{background:#ffd23f;color:#16213a;font-weight:600}
+main>section{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1240px)/2 + 16px))}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;font-weight:800;margin:0 0 14px;max-width:18ch;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:34px 0 12px}h3{font-size:19px;line-height:1.3;margin:0 0 6px}
+p{max-width:68ch;margin:0 0 14px}.mut{color:var(--mut)}small{font-size:14px}
+a{color:inherit}
+button,.btn{font:600 16px/1.2 Onest,system-ui,sans-serif;min-height:44px;padding:11px 18px;border-radius:9px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.main{background:var(--ink);color:var(--bg)}
+h1:focus{outline:none!important}
+:focus-visible{outline:3px solid #e8452c;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+input,textarea,select{font:16px/1.45 Onest,system-ui,sans-serif;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:#e8452c;margin:0}
+textarea{resize:vertical;min-height:76px}
+label{font-weight:600;display:block}.f{margin:0 0 20px}.f small{display:block;color:var(--mut);margin:2px 0 6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:8px 0}
+#home{background:#ffd23f;color:#16213a;--ink:#16213a;--bg:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin-top:26px;height:clamp(270px,36vw,400px)}
+.steps a{background:#16213a;color:#fff;text-decoration:none;border-radius:10px 10px 0 0;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:600}
+.steps b{font-size:clamp(30px,5vw,60px);line-height:1}.steps .now{background:#c9301c}.steps .done{background:#fff;color:#16213a}
+.steps span{font-weight:400;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.soft{background:var(--soft);border-radius:12px;padding:20px}
+.stage{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;padding:26px 0;border-top:2px solid var(--ink)}
+.stage>b{font-size:64px;line-height:.9;font-weight:800}
+.tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.top{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
+.top p{margin-bottom:8px}.top button{margin-top:auto;align-self:start}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#e8452c}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px}
+.col{flex:1 0 210px;background:var(--soft);border-radius:12px;padding:12px;min-height:300px}
+.k{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;overflow-wrap:anywhere}.k p{margin:0 0 6px;font-size:14px}
+.k .row{margin:6px 0 0;gap:6px}.k button{padding:8px 12px}
+.tag{background:#e8452c;color:#16213a;font-weight:600;font-size:14px;border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.crit ul{margin:4px 0 0;padding-left:20px;color:var(--mut);font-size:15px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px;border:1px solid var(--line)}th{background:var(--soft)}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:#16213a;color:#fff;border:2px solid #ffd23f;border-radius:10px;padding:14px 16px;z-index:9}
+footer{background:#16213a;color:#fff;padding:24px max(16px,calc((100vw - 1240px)/2 + 16px))}footer p{margin:0}
+details summary{cursor:pointer;min-height:32px;color:var(--mut);font-size:14px}
+@media(max-width:640px){.steps{height:auto;grid-template-columns:minmax(0,1fr);align-items:stretch}.steps a{height:auto!important;border-radius:10px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:12px 16px}.steps b{width:34px}.steps span{margin-left:auto}.stage{grid-template-columns:44px minmax(0,1fr)}.stage>b{font-size:40px}.crit{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><nav aria-label="Бөлімдер" id="nav"></nav></header>
+<main>
+<section id="home"><h1 tabindex="-1">Информатикадан зерттеу жобаңызды қадамдап жасаңыз</h1>
+<p id="nextText"></p><a class="btn main" id="nextBtn" href="#topics"></a>
+<div class="steps" id="steps"></div></section>
+<section id="stages" hidden><h1 tabindex="-1">Жобаның бес кезеңі</h1><p>Сегіз аптаға есептелген. Кезеңнің шарты орындалғанда белгі қойып, келесісіне өтіңіз.</p><div id="stageList"></div></section>
+<section id="topics" hidden><h1 tabindex="-1">Тақырып таңдаңыз</h1><p>Барлық тақырып информатикадан. ★ – бастауға жеңіл, ★★ – орташа, ★★★ – бағдарламалау тәжірибесі керек.</p>
+<div class="two"><div class="f"><label for="q">Іздеу</label><input id="q" type="search" placeholder="Мысалы, Python"></div><div class="f"><label for="area">Бағыт</label><select id="area"></select></div><div class="f"><label for="lvl">Деңгей</label><select id="lvl"><option value="">Бәрі</option><option>★</option><option>★★</option><option>★★★</option></select></div></div>
+<p id="cnt" role="status"></p><div class="tops" id="tops"></div>
+<h2>Қауіпсіздік және рұқсат</h2><ul id="safe"></ul>
+<h2>Өз тақырыбыңызды ұсынғыңыз келсе</h2><p>Төрт сұраққа жауап беріңіз: ол информатикаға қатысты ма? Нені өлшейсіз? Қандай өнім шығады? Қажетті құрылғы бар ма? Төртеуіне де жауабыңыз болса, тақырыпты паспортқа жазыңыз.</p><a class="btn" href="#passport">Паспортты ашу</a></section>
+<section id="passport" hidden><h1 tabindex="-1">Жоба паспорты</h1><p>Жазғаныңыз осы браузерде автоматты сақталады. Толтырып болған соң көшіріп, мұғалімге жіберіңіз.</p>
+<div id="pbar"></div><h2>1-кезең. Идея</h2><div class="two" id="p1"></div><h2>2-кезең. Зерттеу сұрағы</h2><p>Мұғалім тақырыпты бекіткен соң толтырыңыз.</p><div class="two" id="p2"></div>
+<h2>ЖИ құралдарын қолдану</h2><div class="two" id="p3"></div>
+<div class="soft"><h3>Мұғалімге жіберер алдында тексеріңіз</h3><div id="pchk"></div><div class="row"><button class="main" id="pcopy">Паспортты көшіру</button><button id="pclear">Тазалау</button></div></div></section>
+<section id="diary" hidden><h1 tabindex="-1">Зерттеу күнделігі</h1><p>Жобамен жұмыс істеген күні жазыңыз, аптасына кемінде бір рет. Сәтсіз әрекетті де жазыңыз: қате де – зерттеудің бөлігі. Сандарды кейін «әдемілеп» өзгертпеңіз.</p>
+<div class="two"><form id="dform" class="soft"><h3>Жаңа жазба</h3><div id="dfields"></div><button class="main">Жазбаны қосу</button></form><div><h3>Жазбаларым</h3><div id="dlist"></div><div class="row"><button id="dcopy">Күнделікті көшіру</button></div></div></div></section>
+<section id="board" hidden><h1 tabindex="-1">Канбан-тақта</h1><p>Оқушы «Тексеруге дайын» белгісін қояды, карточканы келесі бағанға мұғалім жылжытады. Тақта осы құрылғыда ғана сақталады.</p>
+<form id="kform" class="two"><div class="f"><label for="kt">Жоба тақырыбы</label><input id="kt" required maxlength="140"></div><div class="f"><label for="ka">Оқушы</label><input id="ka" maxlength="80"></div><div class="f"><label for="kl">Паспорттың сілтемесі</label><input id="kl" type="url" placeholder="https://"></div><div class="row"><button class="main">Карточка қосу</button><button type="button" id="kmine">Менің паспортымнан қосу</button></div></form>
+<div class="board" id="kb" tabindex="0" aria-label="Канбан бағандары"></div></section>
+<section id="rubric" hidden><h1 tabindex="-1">Бағалау рубрикасы</h1><p>20 критерий, әрқайсысы 0–5 балл. Сипаттама екі деңгейдің ортасында болса, 4 немесе 2 қойыңыз.</p>
+<div class="soft"><h3 id="total"></h3><div id="sub"></div><div class="row"><button class="main" id="rcopy">Нәтижені көшіру</button><button id="rclear">Жаңа бағалау</button></div></div><div id="crits"></div></section>
+<section id="rules" hidden><h1 tabindex="-1">Академиялық адалдық</h1><ol id="rl"></ol><h2>Жасанды интеллектті қолдану</h2><div class="scroll"><table id="ai"></table></div>
+<p style="margin-top:14px">ЖИ қолдансаңыз, паспортқа құралды, мақсатын және нәтижені қалай тексергеніңізді жазыңыз. Құралдың жас шектеуін де тексеріңіз.</p></section>
+<section id="files" hidden><h1 tabindex="-1">Word шаблондары</h1><p id="fnote"></p><ul id="flist"></ul></section>
+</main>
+<footer><p>Информатика, 8–9-сынып. Деректер серверге жіберілмейді, осы браузерде ғана сақталады. Ортақ компьютерде жұмыс соңында мәтінді көшіріп алыңыз.</p></footer>
+<div id="toast" role="status" hidden></div>
+<script>{
+const D={
+"ST": [
+{
+"n": "Идея",
+"w": "1-апта",
+"o": "Тақырыптар банкін қарап, бірін таңдайды не өзі ұсынады. Мәселені және таңдау себебін жазады.",
+"m": "Тақырыптың информатикаға қатысын, көлемін, құрылғының бар-жоғын талқылайды.",
+"r": "Паспорттың 1-бөлімі",
+"c": "Мұғалім тақырыпты бекітті",
+"q": "Бұл кімге керек? Сегіз аптада үлгеремін бе? Қандай құрылғы не бағдарлама қажет?"
+},
+{
+"n": "Зерттеу сұрағы",
+"w": "2-апта",
+"o": "Сұрақ, мақсат, болжам жазады. Нені өзгертіп, нені өлшейтінін анықтайды. Кемінде 3 дереккөз табады.",
+"m": "Сұрақты өлшеуге бола ма, соны тексереді. Паспортқа түсініктеме жазады.",
+"r": "Паспорттың 2-бөлімі, дереккөздер тізімі",
+"c": "Сұрақ пен әдіс жоспары мақұлданды",
+"q": "Жауабын қалай өлшеймін? Болжамым расталмаса, оны қайдан білемін?"
+},
+{
+"n": "Деректер",
+"w": "3–4-апта",
+"o": "Тәжірибе бағдарламасын іске қосып өлшейді, модель дәлдігін тексереді не пайдаланушы сынағын өткізеді. Күнделік жүргізеді.",
+"m": "Аптасына бір рет күнделікті қарайды. Өлшеу шарттары мен қайталау санын тексереді.",
+"r": "Күнделік, өлшеу кестесі",
+"c": "Дерек сұраққа жауап беруге жетеді",
+"q": "Өлшеуді неше рет қайталадым? Салыстыруда тек бір нәрсе өзгерді ме?"
+},
+{
+"n": "Өнім",
+"w": "5–7-апта",
+"o": "Бағдарламаны, сайтты, модельді не дерекқорды аяқтап, сынайды. Пікірден кейін жетілдіреді.",
+"m": "Аралық нұсқаны көріп, кері байланыс береді. Оқушыдан кодты түсіндіруді сұрайды.",
+"r": "Өнім, нұсқалар журналы, график",
+"c": "Өнім іске қосылады, қорытынды дерекке сүйенеді",
+"q": "Осы код бөлігі не істейді? Бос не қате дерек енгізілсе, не болады?"
+},
+{
+"n": "Қорғау",
+"w": "8-апта",
+"o": "Презентация жасап, өнімді көрсетеді, сұраққа жауап береді. Рефлексия жазады.",
+"m": "Рубрикамен бағалап, қорытынды пікір жазады.",
+"r": "Презентация, рефлексия, бағалау парағы",
+"c": "Жоба аяқталды",
+"q": "Нәтижем қай жағдайда дұрыс болмауы мүмкін? Қайта бастасам, нені өзгертер едім?"
+}
+],
+"B": [
+[
+"Алгоритмдер және бағдарламалау",
+[
+[
+"Сұрыптау алгоритмдерін салыстыру",
+"Дерек көлемі өскенде алгоритмдердің жұмыс уақыты қалай өзгереді?",
+"Уақыт, мс",
+"Салыстыру бағдарламасы, график",
+"Python",
+"★★"
+],
+[
+"Сызықтық және бинарлық іздеу",
+"Тізім ұзарғанда екі іздеудің салыстыру саны қалай өзгереді?",
+"Салыстыру саны",
+"Іздеу бағдарламасы, график",
+"Python",
+"★"
+],
+[
+"Лабиринттен жол табу",
+"Ені және тереңі бойынша іздеудің қайсысы аз ұяшық тексереді?",
+"Тексерілген ұяшық, жол ұзындығы",
+"Лабиринт визуализациясы",
+"Python",
+"★★★"
+],
+[
+"«Крестик-нөлик» ойынындағы компьютер",
+"Стратегиясы бар компьютер кездейсоқ жүретіннен қанша жиі жеңеді?",
+"Жеңіс үлесі, %",
+"Ойын",
+"Python немесе Scratch",
+"★★"
+]
+]
+],
+[
+"Деректер және ақпарат",
+[
+[
+"Кескінді сығу",
+"JPEG сапасын төмендету файл көлеміне қалай әсер етеді?",
+"Көлемі, КБ; көрермен бағасы",
+"Кескін таңдау нұсқаулығы",
+"Кескін редакторы, электрондық кесте",
+"★"
+],
+[
+"Мәтінді сығу",
+"RLE әдісі қандай мәтінді жақсы сығады?",
+"Сығу коэффициенті",
+"Сығу бағдарламасы",
+"Python",
+"★★"
+],
+[
+"Қазақ мәтініндегі әріп жиілігі",
+"Әріп жиілігі мәтін түріне қарай қалай өзгереді?",
+"Жиілік, %",
+"Мәтін талдау бағдарламасы",
+"Python",
+"★"
+],
+[
+"Кітапхананың дерекқоры",
+"Дерекқор кітап іздеу уақытын қағаз тізіммен салыстырғанда қанша өзгертеді?",
+"Іздеу уақыты, с",
+"Дерекқор және іздеу формасы",
+"SQLite немесе Access",
+"★★"
+]
+]
+],
+[
+"Киберқауіпсіздік",
+[
+[
+"Құпиясөз беріктігі",
+"Ұзындық пен таңба түрінің қайсысы нұсқа санын көбірек арттырады?",
+"Мүмкін нұсқалар саны",
+"Беріктікті бағалайтын бағдарлама",
+"Python",
+"★"
+],
+[
+"Цезарь шифрын талдау",
+"Жиілік талдауы шифрды дұрыс ашуы үшін мәтін қанша ұзын болуы керек?",
+"Дұрыс ашылған мәтін үлесі, %",
+"Шифрлау және талдау бағдарламасы",
+"Python",
+"★★"
+],
+[
+"Фишингті тану",
+"Оқушылар жалған хаттың қай белгілерін жиі байқамайды?",
+"Дұрыс жауап үлесі, %",
+"Интерактивті тренажер",
+"Google Forms немесе Scratch",
+"★"
+]
+]
+],
+[
+"Жасанды интеллект",
+[
+[
+"Кескін танитын модель",
+"Үлгі саны модель дәлдігіне қалай әсер етеді?",
+"Дәлдік, %",
+"Үйретілген модель",
+"Teachable Machine",
+"★"
+],
+[
+"Чат-боттың қазақша жауаптары",
+"Чат-бот информатика сұрақтарына қазақ тілінде қаншалықты дұрыс жауап береді?",
+"Дұрыс жауап үлесі, %",
+"Қателер жіктемесі",
+"Чат-бот, оқулық, электрондық кесте",
+"★★"
+]
+]
+],
+[
+"Веб, желі және құрылғылар",
+[
+[
+"Сайт жылдамдығы",
+"Кескін көлемі беттің жүктелу уақытына қалай әсер етеді?",
+"Жүктелу уақыты, с",
+"Оңтайландырылған сайт",
+"HTML, CSS, браузер құралдары",
+"★★"
+],
+[
+"Мектептегі Wi-Fi сапасы",
+"Қашықтық пен қабырға желі жылдамдығына қалай әсер етеді?",
+"Жылдамдық, Мбит/с",
+"Сигнал картасы",
+"Телефон не ноутбук, электрондық кесте",
+"★"
+],
+[
+"Micro:bit не Arduino датчигі",
+"Датчиктің көрсеткіші эталон құралдан қанша ауытқиды?",
+"Қателік, °C не %",
+"Өлшеу құрылғысы",
+"Micro:bit не Arduino",
+"★★★"
+]
+]
+]
+],
+"G": [
+[
+"1-кезең. Идея",
+[
+[
+"Тақырып",
+"Информатикаға қатысты, нақты және орындалатын",
+"Информатикаға қатысты, бірақ тым кең",
+"Информатикамен байланысы әлсіз"
+],
+[
+"Мәселе",
+"Кімге, қандай қиындық туғызатыны мысалмен көрсетілген",
+"Мәселе аталған, мысал жоқ",
+"Мәселе түсініксіз"
+]
+]
+],
+[
+"2-кезең. Зерттеу сұрағы",
+[
+[
+"Сұрақ",
+"Бір сұрақ, жауабын өлшеуге не тексеруге болады",
+"Сұрақ бар, бірақ қалай тексерілетіні толық емес",
+"Сұрақ жалпылама"
+],
+[
+"Болжам",
+"«Егер – онда – себебі» түрінде, себебі дәлелді",
+"Болжам бар, себебі әлсіз",
+"Болжам сұраққа сәйкес емес"
+],
+[
+"Әдіс жоспары",
+"Не өзгеретіні, не өлшенетіні, не тұрақты қалатыны көрсетілген",
+"Үшеуінің біреуі жетіспейді",
+"Тек жалпы ниет жазылған"
+],
+[
+"Дереккөздер",
+"Кемінде 3 сенімді дереккөз, толық рәсімделген",
+"3 дереккөз бар, рәсімделуі толық емес",
+"1–2 дереккөз немесе сенімділігі күмәнді"
+]
+]
+],
+[
+"3-кезең. Деректер",
+[
+[
+"Күнделік",
+"Әр апта сайын жазылған, қателер мен шешімдер көрсетілген",
+"Жазбалар бар, кейбір апта түсіп қалған",
+"Бірер жазба ғана бар"
+],
+[
+"Дерек сапасы",
+"Жеткілікті, қайталап тексерілген, шарттары жазылған",
+"Дерек бар, қайталау не шарттары толық емес",
+"Дерек аз, қалай алынғаны белгісіз"
+],
+[
+"Кесте және график",
+"Дұрыс таңдалған, атауы мен өлшем бірлігі бар",
+"Түсінікті, бірақ белгілеулері толық емес",
+"Оқу қиын немесе қате"
+],
+[
+"Талдау",
+"Қорытынды дерекке сүйенеді, шектеулері айтылған",
+"Қорытынды дерекке сүйенеді, шектеулері айтылмаған",
+"Қорытынды дерекпен байланыспайды"
+]
+]
+],
+[
+"4-кезең. Өнім",
+[
+[
+"Жұмыс істеуі",
+"Негізгі қызметінің бәрі қатесіз орындалады",
+"Негізгі қызметі орындалады, шағын қателер бар",
+"Бөлшектеп қана жұмыс істейді"
+],
+[
+"Зерттеумен байланысы",
+"Зерттеу сұрағына тікелей жауап береді",
+"Байланысы бар, бірақ толық емес",
+"Зерттеуден бөлек тұр"
+],
+[
+"Код не құрылым сапасы",
+"Түсінікті атаулар, бөліктер, түсініктемелер бар",
+"Жалпы түсінікті, кей бөлігі шатасқан",
+"Басқа адамға түсініксіз"
+],
+[
+"Сынау",
+"Түрлі жағдайда, шеткі мәндермен сыналған, нәтижесі жазылған",
+"Бірнеше жағдайда ғана сыналған",
+"Бір рет қана іске қосылған"
+],
+[
+"Жетілдіру",
+"Кемінде 2 нұсқа бар, пікірден кейінгі өзгерістер көрсетілген",
+"Өзгеріс бар, себебі жазылмаған",
+"Өзгерістің ізі өте аз"
+]
+]
+],
+[
+"5-кезең. Қорғау",
+[
+[
+"Баяндама",
+"Логикалы, уақытқа сыйған, негізгі нәтиже анық",
+"Түсінікті, бірақ уақыттан асқан не артық мәлімет бар",
+"Оқып берген, нәтиже анық емес"
+],
+[
+"Өнімді көрсету",
+"Өнімді іске қосып, қалай жұмыс істейтінін түсіндіреді",
+"Іске қосады, түсіндіруі толық емес",
+"Тек скриншот көрсетеді"
+],
+[
+"Жеке үлес",
+"Кез келген бөлігін, соның ішінде кодты түсіндіре алады",
+"Көп бөлігін түсіндіреді",
+"Өз бөлігін әрең түсіндіреді"
+],
+[
+"Сұраққа жауап",
+"Дәлелді жауап береді, білмегенін ашық айтады",
+"Жауабы дұрыс, дәлелі аз",
+"Жауаптары сұраққа сай емес"
+],
+[
+"Рефлексия",
+"Не үйренгенін және нені өзгертетінін нақты айтады",
+"Жалпы пікір айтады",
+"Бірер сөзбен шектеледі"
+]
+]
+]
+],
+"F": [
+[
+[
+"topic",
+"Жоба тақырыбы",
+"Не зерттелетіні бірден түсінікті болсын",
+"Көпіршікті және жылдам сұрыптау алгоритмдерінің жұмыс уақытын салыстыру"
+],
+[
+"author",
+"Автор(лар), сыныбы",
+"Ең көбі 2 оқушы. Екеу болса, әрқайсысының міндетін жазыңыз",
+""
+],
+[
+"teacher",
+"Жетекші мұғалім",
+"",
+""
+],
+[
+"dates",
+"Басталған және қорғау күні",
+"",
+""
+],
+[
+"problem",
+"Мәселе",
+"Кімге, қандай қиындық туғызып тұр?",
+"Бағдарлама көп деректі баяу сұрыптаса, пайдаланушы ұзақ күтеді. Қай алгоритмді қашан таңдау керегі жаңа бастаған бағдарламашыға түсініксіз."
+],
+[
+"why",
+"Неге осы тақырып?",
+"Сізге несімен қызық? 1–2 сөйлем",
+"Сабақта екі алгоритмді де өттік, бірақ айырмашылығын өз көзіммен көргім келеді."
+]
+],
+[
+[
+"question",
+"Зерттеу сұрағы",
+"Өлшеуге болатын бір сұрақ. «Иә/жоқ» деп қана жауап берілмесін",
+"Дерек көлемі 100-ден 10 000 элементке дейін өскенде екі алгоритмнің жұмыс уақыты қалай өзгереді?"
+],
+[
+"goal",
+"Мақсаты",
+"Не анықтайсыз және не жасайсыз?",
+"Екі алгоритмнің уақытын өлшеп салыстыру және нәтижені графикпен көрсететін бағдарлама жасау."
+],
+[
+"hyp",
+"Болжам",
+"«Егер …, онда …, себебі …»",
+"Егер дерек көлемі өссе, онда жылдам сұрыптаудың артықшылығы арта түседі, себебі ол орта есеппен әлдеқайда аз салыстыру жасайды."
+],
+[
+"change",
+"Нені өзгертемін?",
+"Мысалы, дерек көлемі",
+"Элементтер саны: 100, 1000, 5000, 10 000"
+],
+[
+"measure",
+"Нені өлшеймін?",
+"Өлшем бірлігімен: секунд, %, КБ",
+"Сұрыптау уақыты, миллисекунд. Әр өлшеу 5 рет қайталанып, орташасы алынады."
+],
+[
+"keep",
+"Нені өзгертпеймін?",
+"Салыстыру әділ болуы үшін",
+"Компьютер, Python нұсқасы. Екі алгоритмге бірдей кездейсоқ сандар тізімі беріледі."
+],
+[
+"product",
+"Өнім",
+"Бағдарлама, сайт, модель, дерекқор …",
+"Python бағдарламасы, уақыт кестесі және график"
+],
+[
+"tools",
+"Құралдар",
+"Бағдарламалау тілі, орта, құрылғы",
+"Python, time модулі, matplotlib, Google Sheets"
+],
+[
+"sources",
+"Дереккөздер",
+"Кемінде 3: авторы, атауы, сілтемесі",
+"1. Информатика оқулығы (авторы, жылы, беті)<br>2. Python ресми құжаттамасы: docs.python.org/3/library/time.html<br>3. Алгоритмдер туралы кітап немесе мақала (авторы, атауы, сілтемесі)"
+]
+],
+[
+[
+"ai",
+"Қандай құралды не үшін қолдандым?",
+"Қолданбасаңыз, «қолданған жоқпын» деп жазыңыз",
+""
+],
+[
+"aichk",
+"Нәтижені қалай тексердім?",
+"Өзіңіз сынап көрген жолды жазыңыз",
+""
+]
+]
+],
+"DF": [
+[
+"did",
+"Не істедім?",
+"Екеу болсаңыз, кім не істегенін жазыңыз"
+],
+[
+"res",
+"Не шықты?",
+"Нақты нәтиже: сан, бақылау, шешім"
+],
+[
+"ev",
+"Дәлел",
+"Файлдың, кодтың не скриншоттың сілтемесі"
+],
+[
+"prob",
+"Қиындық және шешімі",
+"Қандай қате шықты? Қалай түзеттіңіз?"
+],
+[
+"ver",
+"Өнімнің жаңа нұсқасы",
+"Не өзгерді және неге? Өзгермесе, бос қалдырыңыз"
+],
+[
+"next",
+"Келесі қадам",
+"Келесі жолы неден бастайсыз?"
+]
+],
+"CH": [
+"Тақырып информатикаға қатысты",
+"Зерттеу сұрағының жауабын өлшеуге болады",
+"Болжамда «себебі» бөлігі бар",
+"Қажетті құрылғы мен бағдарлама қолжетімді",
+"Кемінде 3 дереккөз жазылды",
+"Нақты құпиясөздер мен жеке деректер жиналмайды"
+],
+"safe": [
+"9-тақырып: нақты құпиясөздер жиналмайды, ойдан құрастырылған үлгілер ғана қолданылады.",
+"11-тақырып: ешкімге жалған хат жіберілмейді, оқу мысалдары ғана көрсетіледі.",
+"12-тақырып: модельді адам суретімен емес, заттардың суретімен үйреткен дұрыс.",
+"15-тақырып: мектептің рұқсаты алынады, тек сигнал мен жылдамдық өлшенеді.",
+"Сауалнама не сынақ болса, қатысушының келісімі алынып, аты-жөні жазылмайды."
+],
+"rules": [
+"Басқаның мәтінін, кодын, суретін не дерегін қолдансам, авторы мен сілтемесін көрсетемін.",
+"Интернеттен алынған код бөлігінің қасына түсініктемемен дереккөзін жазамын.",
+"Деректі ойдан құрастырмаймын және «әдемілемеймін». Болжам расталмаса да, бұл – дұрыс нәтиже.",
+"Маған көмектескен адамды және оның не істегенін жазамын.",
+"Нақты құпиясөздерді, жеке деректерді жинамаймын. Сауалнама мен желіні өлшеуге алдымен рұқсат аламын."
+],
+"ai": [
+[
+"Рұқсат етіледі",
+"Мұғаліммен келісіп қолданылады",
+"Рұқсат етілмейді"
+],
+[
+"Түсініксіз ұғымды түсіндіруді сұрау",
+"Кодтың шағын бөлігін жаздыру: оқушы оны түсіндіріп, сынап көрсетеді",
+"Бүкіл бағдарламаны не мәтінді жаздырып, өз атынан тапсыру"
+],
+[
+"Қатенің себебін сұрау",
+"Мәтіннің тілін, стилін түзету",
+"Дерек, өлшеу не сауалнама жауабын ойлап шығарту"
+],
+[
+"Идеялар мен сұрақтар тізімін талқылау",
+"Кескін не дыбыс жасау, ЖИ жасағаны көрсетіледі",
+"Тексерілмеген дереккөзді тізімге қосу"
+],
+[
+"Қорғауға дайындалу үшін сұрақ қойғызу",
+"ЖИ-дің өзін зерттейтін тақырып",
+"ЖИ-ге жеке деректер мен құпиясөз енгізу"
+]
+],
+"files": [
+[
+"2-Zhoba_pasporty.docx",
+"Жоба паспорты және толтырылған үлгі"
+],
+[
+"3-Zertteu_kundeligi.docx",
+"Зерттеу күнделігі және толтырылған үлгі"
+],
+[
+"4-Rubrika_adaldyq.docx",
+"Бағалау рубрикасы және адалдық ережелері"
+],
+[
+"5-Kezender_taqyryptar.docx",
+"5 кезең және тақырыптар банкі"
+]
+]
+};
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='inf-zhoba-1';let S={p:{},done:[],chk:{},diary:[],cards:null,r:{}};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+if(!S.cards)S.cards=[{id:1,t:'Сұрыптау алгоритмдерін салыстыру',a:'Үлгі',c:3,ok:true,l:''},{id:2,t:'Фишингті тану',a:'Үлгі',c:1,ok:false,l:''}];
+let warned;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{if(!warned){warned=1;toast('Браузер деректі сақтай алмады. Мәтінді көшіріп алыңыз.')}}};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)return toast('Көшіру мүмкін болмады.')}toast('Көшірілді. Google Docs-қа немесе хабарламаға қойыңыз.')};
+const twice=(b,msg,fn)=>{if(b.dataset.a){delete b.dataset.a;fn()}else{const o=b.textContent;b.dataset.a=1;b.textContent=msg;setTimeout(()=>{if(b.isConnected){delete b.dataset.a;b.textContent=o}},4000)}};
+const V=[['home','Басты бет'],['stages','Кезеңдер'],['topics','Тақырыптар'],['passport','Паспорт'],['diary','Күнделік'],['board','Тақта'],['rubric','Рубрика'],['rules','Адалдық'],['files','Шаблондар']];
+$('nav').innerHTML=V.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
+const full=k=>D.F[k].filter(f=>(S.p[f[0]]||'').trim()).length;
+const home=()=>{const n=S.done.length,c=[0,1,2,3,4].find(i=>!S.done.includes(i));
+ const N=!S.p.topic?['Алдымен 16 тақырыптың бірін таңдаңыз немесе өзіңіздікін ұсыныңыз.','Тақырып таңдау','#topics']:c===undefined?['Бес кезең де аяқталды. Құттықтаймыз!','Кезеңдерді қарау','#stages']:c<2?[`Тақырыбыңыз: ${S.p.topic}. Енді паспорттың ${c+1}-кезеңін толтырыңыз.`,'Паспортты толтыру','#passport']:[`Тақырыбыңыз: ${S.p.topic}. Қазір ${c+1}-кезең.`,'Кезеңді ашу','#stages'];
+ $('nextText').textContent=N[0];$('nextBtn').textContent=N[1];$('nextBtn').href=N[2];
+ $('steps').innerHTML=D.ST.map((s,i)=>`<a href="#stages" class="${S.done.includes(i)?'done':i===c?'now':''}" style="height:${44+i*14}%"><b>${i+1}</b><div>${s.n}</div><span>${S.done.includes(i)?'Аяқталды':s.w}</span></a>`).join('')};
+const LINK=[['topics','Тақырып таңдау'],['passport','Паспортты толтыру'],['diary','Күнделікке жазу'],['diary','Нұсқаны күнделікке жазу'],['rubric','Рубриканы қарау']];
+const stages=()=>{$('stageList').innerHTML=D.ST.map((s,i)=>`<article class="stage"><b>${i+1}</b><div><h3>${s.n}, ${s.w}</h3><div class="two"><div><p><strong>Оқушы:</strong> ${s.o}</p><p><strong>Мұғалім:</strong> ${s.m}</p></div><div><p><strong>Дайын болады:</strong> ${s.r}</p><p><strong>Өзіңізден сұраңыз:</strong> ${s.q}</p></div></div><div class="row"><a class="btn" href="#${LINK[i][0]}">${LINK[i][1]}</a><label class="chk"><input type="checkbox" id="st${i}" data-i="${i}" ${S.done.includes(i)?'checked':''}> ${s.c}</label></div></div></article>`).join('')};
+$('stageList').onchange=e=>{const i=+e.target.dataset.i;S.done=S.done.filter(x=>x!==i);if(e.target.checked)S.done.push(i);save();home()};
+$('area').innerHTML='<option value="">Бәрі</option>'+D.B.map(b=>`<option>${b[0]}</option>`).join('');
+const T=D.B.flatMap(b=>b[1].map(x=>[b[0],...x]));
+const tops=()=>{const q=$('q').value.trim().toLowerCase(),a=$('area').value,l=$('lvl').value,R=T.filter(t=>(!a||t[0]===a)&&(!l||t[6]===l)&&t.join(' ').toLowerCase().includes(q));
+ $('cnt').textContent=R.length?`${R.length} тақырып`:'Ештеңе табылмады. Іздеу сөзін өзгертіңіз немесе өз тақырыбыңызды ұсыныңыз.';
+ $('tops').innerHTML=R.map(t=>`<article class="top"><h3>${T.indexOf(t)+1}. ${t[1]}</h3><p>${t[2]}</p><p class="mut"><small>${t[0]}, <span aria-label="деңгейі ${t[6].length}">${t[6]}</span><br>Өлшенеді: ${t[3]}<br>Өнім: ${t[4]}<br>Құралдар: ${t[5]}</small></p><button data-t="${T.indexOf(t)}">Таңдау</button></article>`).join('')};
+for(const i of['q','area','lvl'])$(i).addEventListener('input',tops);
+addEventListener('claude:export',e=>e.detail.setRows('#tops',T.map(t=>({Тақырып:t[1],Бағыт:t[0],Сұрақ:t[2],Өлшенеді:t[3],Өнім:t[4],Құралдар:t[5],Деңгей:t[6]}))));
+$('tops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=T[b.dataset.t],go=()=>{Object.assign(S.p,{topic:t[1],question:t[2],measure:t[3],product:t[4],tools:t[5]});save();passport();home();location.hash='passport';toast('Тақырып паспортқа енгізілді. Сұрақты өз жобаңызға қарай нақтылаңыз.')};S.p.topic&&S.p.topic!==t[1]?twice(b,'Алдыңғысын ауыстыру',go):go()};
+$('safe').innerHTML=D.safe.map(x=>`<li>${x}</li>`).join('');
+const pbar=()=>{const a=full(0),b=full(1),A=D.F[0].length,B=D.F[1].length;$('pbar').innerHTML=`<div class="two"><div>1-кезең: ${a} / ${A} жол<div class="bar"><i style="width:${a/A*100}%"></i></div></div><div>2-кезең: ${b} / ${B} жол<div class="bar"><i style="width:${b/B*100}%"></i></div></div></div>`};
+const passport=()=>{[0,1,2].forEach(k=>$('p'+(k+1)).innerHTML=D.F[k].map(f=>`<div class="f"><label for="p-${f[0]}">${f[1]}</label><small id="h-${f[0]}">${f[2]}</small><textarea id="p-${f[0]}" data-k="${f[0]}" aria-describedby="h-${f[0]}" rows="2">${esc(S.p[f[0]])}</textarea>${f[3]?`<details><summary>Мысал көру</summary><p>${f[3]}</p></details>`:''}</div>`).join(''));
+ $('pchk').innerHTML=D.CH.map((c,i)=>`<label class="chk"><input type="checkbox" id="c${i}" data-i="${i}" ${S.chk[i]?'checked':''}> ${c}</label>`).join('');pbar()};
+$('passport').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S.p[k]=e.target.value;pbar();home()}else S.chk[e.target.dataset.i]=e.target.checked;save()});
+$('pcopy').onclick=()=>{const m=[...D.F[0],...D.F[1]].filter(f=>!(S.p[f[0]]||'').trim()).length;copy('ЖОБА ПАСПОРТЫ\n\n'+D.F.map((g,k)=>['1-кезең. Идея','2-кезең. Зерттеу сұрағы','ЖИ құралдарын қолдану'][k]+'\n'+g.map(f=>f[1]+': '+(S.p[f[0]]||'–')).join('\n')).join('\n\n')).then(()=>m&&toast(`Көшірілді, бірақ ${m} жол әлі бос.`))};
+$('pclear').onclick=e=>twice(e.target,'Бәрін өшіру керек пе?',()=>{S.p={};S.chk={};save();passport();home();e.target.textContent='Тазалау'});
+const today=()=>{const d=new Date;return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+$('dfields').innerHTML=`<div class="f"><label for="d-date">Күні</label><input type="date" id="d-date"></div><div class="f"><label for="d-st">Кезең</label><select id="d-st">${D.ST.map(s=>`<option>${s.n}</option>`).join('')}</select></div>`+D.DF.map(f=>`<div class="f"><label for="d-${f[0]}">${f[1]}</label><small>${f[2]}</small><textarea id="d-${f[0]}" rows="2" ${f[0]==='did'?'required':''}></textarea></div>`).join('');
+let ed=null;
+const diary=()=>{$('dlist').innerHTML=S.diary.length?[...S.diary].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<article class="k"><h3>${esc(x.date.split('-').reverse().join('.'))}, ${esc(x.st)}</h3>${D.DF.filter(f=>x[f[0]]).map(f=>`<p><strong>${f[1]}</strong> ${esc(x[f[0]])}</p>`).join('')}<div class="row"><button data-e="${x.id}">Түзету</button><button data-x="${x.id}">Өшіру</button></div></article>`).join(''):'<p class="mut">Әзірге жазба жоқ. Бүгін не істегеніңізді жазудан бастаңыз.</p>'};
+$('dform').onsubmit=e=>{e.preventDefault();const x={id:ed||Date.now(),date:$('d-date').value||today(),st:$('d-st').value};D.DF.forEach(f=>x[f[0]]=$('d-'+f[0]).value.trim());S.diary=S.diary.filter(y=>y.id!==ed).concat(x);ed=null;save();e.target.reset();diary();toast('Жазба сақталды.')};
+$('dlist').onclick=e=>{const b=e.target;if(b.dataset.e){const x=S.diary.find(y=>y.id==b.dataset.e);ed=x.id;$('d-date').value=x.date;$('d-st').value=x.st;D.DF.forEach(f=>$('d-'+f[0]).value=x[f[0]]||'');$('d-did').focus()}if(b.dataset.x)twice(b,'Анық өшіру',()=>{S.diary=S.diary.filter(y=>y.id!=b.dataset.x);if(ed==b.dataset.x)ed=null;save();diary()})};
+$('dcopy').onclick=()=>S.diary.length?copy('ЗЕРТТЕУ КҮНДЕЛІГІ\n'+(S.p.topic||'')+'\n\n'+[...S.diary].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>x.date+', '+x.st+'\n'+D.DF.filter(f=>x[f[0]]).map(f=>f[1]+' '+x[f[0]]).join('\n')).join('\n\n')):toast('Көшіретін жазба жоқ.');
+const COL=['Жоспарда','Идея','Зерттеу сұрағы','Деректер','Өнім','Қорғау','Аяқталды'];
+const board=()=>{$('kb').innerHTML=COL.map((c,i)=>{const L=S.cards.filter(k=>k.c===i);return`<div class="col" data-c="${i}"><h3>${c} (${L.length})</h3>${L.map(k=>`<article class="k" draggable="true" data-id="${k.id}">${k.ok?'<span class="tag">Тексеруге дайын</span>':''}<p><strong>${esc(k.t)}</strong></p><p class="mut">${esc(k.a)}</p>${/^https?:\/\//.test(k.l)?`<p><a href="${esc(k.l)}" target="_blank" rel="noopener">Паспортты ашу</a></p>`:''}<label class="chk"><input type="checkbox" id="k${k.id}" ${k.ok?'checked':''}> Дайын</label><div class="row"><button data-m="-1" aria-label="Алдыңғы бағанға" ${i?'':'disabled'}>←</button><button data-m="1" aria-label="Келесі бағанға" ${i<6?'':'disabled'}>→</button><button data-del="1">Өшіру</button></div></article>`).join('')}</div>`}).join('')};
+const mv=(id,c)=>{const k=S.cards.find(x=>x.id==id);if(!k||c<0||c>6||k.c===c)return;k.c=c;k.ok=false;save();board()};
+$('kb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.k').dataset.id;if(b.dataset.m)mv(id,S.cards.find(x=>x.id==id).c+ +b.dataset.m);else twice(b,'Анық өшіру',()=>{S.cards=S.cards.filter(x=>x.id!=id);save();board()})};
+$('kb').onchange=e=>{S.cards.find(x=>x.id==e.target.closest('.k').dataset.id).ok=e.target.checked;save();board()};
+$('kb').ondragstart=e=>e.dataTransfer.setData('text',e.target.closest('.k').dataset.id);$('kb').ondragover=e=>e.preventDefault();$('kb').ondrop=e=>{e.preventDefault();const c=e.target.closest('.col');c&&mv(e.dataTransfer.getData('text'),+c.dataset.c)};
+const add=(t,a,l)=>{S.cards.push({id:Date.now(),t,a,c:1,ok:false,l});save();board();toast('Карточка «Идея» бағанына қосылды.')};
+$('kform').onsubmit=e=>{e.preventDefault();add($('kt').value.trim(),$('ka').value.trim(),$('kl').value.trim());e.target.reset()};
+$('kmine').onclick=()=>S.p.topic?add(S.p.topic,S.p.author||'',''):toast('Алдымен паспортқа тақырып жазыңыз.');
+const G=D.G,sum=i=>G[i][1].reduce((s,_,j)=>s+(+S.r[i+'-'+j]||0),0);
+const totals=()=>{const n=Object.values(S.r).filter(v=>v!=='').length;$('total').textContent=`Барлығы: ${G.reduce((s,_,i)=>s+sum(i),0)} / 100 (бағаланған критерий: ${n} / 20)`;$('sub').innerHTML=G.map((g,i)=>`${g[0]}: ${sum(i)} / ${g[1].length*5}<div class="bar"><i style="width:${sum(i)/g[1].length*20}%"></i></div>`).join('')};
+const rubric=()=>{$('crits').innerHTML=G.map((g,i)=>`<h2>${g[0]}</h2>`+g[1].map((c,j)=>`<div class="crit"><div><label for="r${i}-${j}">${c[0]}</label><ul><li>5 балл: ${c[1]}</li><li>3 балл: ${c[2]}</li><li>1 балл: ${c[3]}</li></ul></div><select id="r${i}-${j}" data-k="${i}-${j}"><option value="">–</option>${[5,4,3,2,1,0].map(v=>`<option ${S.r[i+'-'+j]===''+v?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')).join('');totals()};
+$('crits').onchange=e=>{S.r[e.target.dataset.k]=e.target.value;save();totals()};
+$('rcopy').onclick=()=>copy('БАҒАЛАУ НӘТИЖЕСІ\n'+$('total').textContent+'\n\n'+G.map((g,i)=>`${g[0]}: ${sum(i)} / ${g[1].length*5}\n`+g[1].map((c,j)=>`  ${c[0]}: ${S.r[i+'-'+j]||'–'}`).join('\n')).join('\n'));
+$('rclear').onclick=e=>twice(e.target,'Балдарды өшіру керек пе?',()=>{S.r={};save();rubric();e.target.textContent='Жаңа бағалау'});
+$('rl').innerHTML=D.rules.map(x=>`<li>${x}</li>`).join('');
+$('ai').innerHTML=D.ai.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');
+let framed=true;try{framed=self!==top}catch{}
+$('fnote').textContent=framed?'Файлдар сайттың жеке нұсқасында (ZIP) жүктеледі. Мұнда паспорт пен күнделікті тікелей сайтта толтыруға болады.':'Қағазға басып шығару немесе Google Docs-та толтыру үшін жүктеп алыңыз.';
+$('flist').innerHTML=D.files.map(f=>`<li style="padding:8px 0">${framed?f[1]:`<a href="${f[0]}" download>${f[1]}</a>`}</li>`).join('');
+const show=first=>{const h=V.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'home';V.forEach(v=>$(v[0]).hidden=v[0]!==h);document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.parentNode.scrollLeft=a.offsetLeft-60});if(first!==true){scrollTo(0,0);$(h).querySelector('h1').focus({preventScroll:true})}};
+addEventListener('hashchange',show);home();stages();tops();passport();diary();board();rubric();show(true);
+}</script></body></html>
