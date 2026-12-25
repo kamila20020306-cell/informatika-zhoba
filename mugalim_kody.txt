@@ -1,0 +1,95 @@
+// Оқушылардың жобаларын осы Google кестеге жинайтын код.
+// Төмендегі екі жолдағы тырнақша ішін өзіңіз толтырыңыз:
+const SYNYP_KODY = 'ОСЫНДА_ЖАЗЫҢЫЗ';        // оқушыларға айтылады, кемінде 6 таңба
+const MUGALIM_QUPIASOZ = 'ОСЫНДА_ЖАЗЫҢЫЗ';  // тек сізге, кемінде 10 таңба, басқа жерде қолданылмаған
+
+const PARAQ = 'Жобалар';
+const BAS = ['Жеке код', 'Жаңартылды', 'Оқушы', 'Мұғалім', 'Тақырып', 'Бекітілген кезең',
+  'Паспорт', 'Күнделік', 'МҰҒАЛІМНІҢ ПІКІРІ', 'Балл', 'Дерек (тиіспеңіз)', 'Тексеруге дайын', 'Рубрика (тиіспеңіз)'];
+const BOS = 'ОСЫНДА_ЖАЗЫҢЫЗ';
+
+function doPost(e) {
+  try {
+    const q = JSON.parse(e.postData.contents);
+    if (SYNYP_KODY === BOS || SYNYP_KODY.length < 6 || MUGALIM_QUPIASOZ === BOS || MUGALIM_QUPIASOZ.length < 10
+      || SYNYP_KODY === MUGALIM_QUPIASOZ) return zhauap({ok: false, e: 'setup'});
+    const mugalim = q.pass !== undefined;
+    if (mugalim) {
+      // Құпиясөзді іріктеп табуға жол бермейді: 10 қатеден кейін 10 минут күту
+      const es = CacheService.getScriptCache(), qate = Number(es.get('qate')) || 0;
+      if (qate >= 10) return zhauap({ok: false, e: 'wait'});
+      if (String(q.pass) !== MUGALIM_QUPIASOZ) { es.put('qate', String(qate + 1), 600); return zhauap({ok: false, e: 'pass'}); }
+    } else if (String(q.code || '').trim() !== SYNYP_KODY) return zhauap({ok: false, e: 'code'});
+    const qulyp = LockService.getScriptLock();
+    qulyp.waitLock(20000);
+    try { return zhauap(mugalim ? mugalimIsi(q) : oqushyIsi(q)); } finally { qulyp.releaseLock(); }
+  } catch (x) { return zhauap({ok: false, e: 'error'}); }
+}
+
+function oqushyIsi(q) {
+  if (q.a === 'ping') return {ok: true};
+  const id = String(q.id || '');
+  if (!/^[A-Z2-9]{10}$/.test(id)) return {ok: false, e: 'id'};
+  const p = paraq(), zh = zholdar(p), i = zh.findIndex(r => String(r[0]) === id);
+  // Басқа оқушылардың аты-жөні жіберілмейді, тек тақырыбы мен кезеңі
+  if (q.a === 'board') return {ok: true, list: zh.map(r => ({topic: String(r[4]), n: Number(r[5]) || 0, ready: !!r[11], fb: !!r[8], me: String(r[0]) === id}))};
+  if (q.a === 'save') {
+    if (i < 0 && zh.length >= 500) return {ok: false, e: 'full'};
+    if (String(q.data || '').length > 45000) return {ok: false, e: 'big'};
+    const z = i < 0 ? zh.length + 2 : i + 2;
+    p.getRange(z, 1, 1, 5).setValues([[id, new Date(), taza(q.name, 200), taza(q.teacher, 200), taza(q.topic, 300)]]);
+    if (i < 0) p.getRange(z, 6).setValue(0);
+    p.getRange(z, 7, 1, 2).setValues([[taza(q.passport, 20000), taza(q.diary, 45000)]]);
+    p.getRange(z, 11).setValue(taza(q.data, 45000));
+    if (q.ready) p.getRange(z, 12).setValue(1);
+    return kuii(p.getRange(z, 1, 1, BAS.length).getValues()[0]);
+  }
+  if (i < 0) return {ok: false, e: 'none'};
+  const o = kuii(zh[i]);
+  if (q.a === 'load') o.data = String(zh[i][10]);
+  return o;
+}
+
+function mugalimIsi(q) {
+  const p = paraq(), zh = zholdar(p);
+  if (q.a === 'list') return {ok: true, list: zh.map(r => ({id: String(r[0]), at: r[1] instanceof Date ? r[1].getTime() : 0,
+    name: String(r[2]), topic: String(r[4]), n: Number(r[5]) || 0, ready: !!r[11], fb: !!r[8], ball: String(r[9])}))};
+  const i = zh.findIndex(r => String(r[0]) === String(q.id));
+  if (i < 0) return {ok: false, e: 'none'};
+  const z = i + 2;
+  if (q.a === 'review') {
+    const n = Number(zh[i][5]) || 0;
+    if (Number(q.was) !== n) return {ok: false, e: 'changed'};
+    p.getRange(z, 9, 1, 2).setValues([[taza(q.pikir, 5000), q.ball === '' ? '' : Number(q.ball) || 0]]);
+    p.getRange(z, 13).setValue(taza(q.rub, 3000));
+    if (q.act === 'ok') p.getRange(z, 6).setValue(Math.min(5, n + 1));
+    if (q.act === 'undo') p.getRange(z, 6).setValue(Math.max(0, n - 1));
+    if (q.act === 'ok' || q.act === 'back') p.getRange(z, 12).setValue('');
+  }
+  const r = p.getRange(z, 1, 1, BAS.length).getValues()[0], o = kuii(r);
+  o.data = String(r[10]); o.name = String(r[2]); o.topic = String(r[4]);
+  return o;
+}
+
+function kuii(r) {
+  return {ok: true, n: Number(r[5]) || 0, ready: !!r[11], pikir: String(r[8]), ball: String(r[9]), rub: String(r[12] || '')};
+}
+function zholdar(p) {
+  const n = p.getLastRow();
+  return n > 1 ? p.getRange(2, 1, n - 1, BAS.length).getValues() : [];
+}
+// Мәтін кестеде формула болып іске қосылмауы үшін
+function taza(v, max) {
+  const s = String(v == null ? '' : v).slice(0, max);
+  return /^[=+\-@']/.test(s) ? "'" + s : s;
+}
+function paraq() {
+  const k = SpreadsheetApp.getActiveSpreadsheet();
+  let p = k.getSheetByName(PARAQ);
+  if (!p) { p = k.insertSheet(PARAQ); p.setFrozenRows(1); }
+  if (p.getLastRow() < 1 || String(p.getRange(1, 13).getValues()[0][0]) !== BAS[12]) p.getRange(1, 1, 1, BAS.length).setValues([BAS]);
+  return p;
+}
+function zhauap(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
