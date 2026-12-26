@@ -1,38 +1,70 @@
 // Оқушылардың жобаларын осы Google кестеге жинайтын код.
 // Төмендегі екі жолдағы тырнақша ішін өзіңіз толтырыңыз:
 const SYNYP_KODY = 'ОСЫНДА_ЖАЗЫҢЫЗ';        // оқушыларға айтылады, кемінде 6 таңба
-const MUGALIM_QUPIASOZ = 'ОСЫНДА_ЖАЗЫҢЫЗ';  // тек сізге, кемінде 10 таңба, басқа жерде қолданылмаған
+const MUGALIM_QUPIASOZ = 'ОСЫНДА_ЖАЗЫҢЫЗ';  // тек сізге, кемінде 8 таңба, сынып кодынан бөлек
 
 const PARAQ = 'Жобалар';
 const BAS = ['Жеке код', 'Жаңартылды', 'Оқушы', 'Мұғалім', 'Тақырып', 'Бекітілген кезең',
-  'Паспорт', 'Күнделік', 'МҰҒАЛІМНІҢ ПІКІРІ', 'Балл', 'Дерек (тиіспеңіз)', 'Тексеруге дайын', 'Рубрика (тиіспеңіз)'];
-const BOS = 'ОСЫНДА_ЖАЗЫҢЫЗ';
+  'Паспорт', 'Күнделік', 'МҰҒАЛІМНІҢ ПІКІРІ', 'Балл', 'Дерек (тиіспеңіз)', 'Тексеруге дайын', 'Рубрика (тиіспеңіз)',
+  'Сынып', 'Сынып нөмірі (тиіспеңіз)'];
+const SPARAQ = 'Сыныптар', SBAS = ['Нөмірі (тиіспеңіз)', 'Сынып', 'Сынып коды', 'Ашық (1) не жабық (0)'];
+const TPARAQ = 'Тақырыптар', TBAS = ['Нөмірі (тиіспеңіз)', 'Бағыт', 'Тақырып', 'Зерттеу сұрағы',
+  'Не өлшенеді', 'Өнім', 'Құралдар', 'Деңгей', 'Сынып нөмірі (бос болса, бәріне)'];
+const NEGIZGI = '0';  // жоғарыдағы SYNYP_KODY осы сыныптікі
+
+// Осы екі жолдың дұрыс толтырылғанын тексереді
+function qateler() {
+  const k = String(SYNYP_KODY).trim(), m = String(MUGALIM_QUPIASOZ).trim(), q = [];
+  if (k.indexOf('ЖАЗЫҢЫЗ') >= 0) q.push('Сынып коды әлі жазылмаған.');
+  else if (k.length < 6) q.push('Сынып коды тым қысқа: кемінде 6 таңба керек.');
+  if (m.indexOf('ЖАЗЫҢЫЗ') >= 0) q.push('Құпиясөз әлі жазылмаған.');
+  else if (m.length < 8) q.push('Құпиясөз тым қысқа: кемінде 8 таңба керек.');
+  if (k === m) q.push('Сынып коды мен құпиясөз бірдей болмауы керек.');
+  return q;
+}
+// /exec сілтемесін браузерде ашқанда көрінеді
+function doGet() {
+  const q = qateler();
+  return ContentService.createTextOutput('4-нұсқа іске қосылған.\n' + (q.length ? 'ТҮЗЕТУ КЕРЕК:\n' + q.join('\n') : 'Бәрі дұрыс, сайтқа кіруге болады.'));
+}
 
 function doPost(e) {
   try {
     const q = JSON.parse(e.postData.contents);
-    if (SYNYP_KODY === BOS || SYNYP_KODY.length < 6 || MUGALIM_QUPIASOZ === BOS || MUGALIM_QUPIASOZ.length < 10
-      || SYNYP_KODY === MUGALIM_QUPIASOZ) return zhauap({ok: false, e: 'setup'});
+    if (qateler().length) return zhauap({ok: false, e: 'setup'});
     const mugalim = q.pass !== undefined;
     if (mugalim) {
       // Құпиясөзді іріктеп табуға жол бермейді: 10 қатеден кейін 10 минут күту
       const es = CacheService.getScriptCache(), qate = Number(es.get('qate')) || 0;
       if (qate >= 10) return zhauap({ok: false, e: 'wait'});
-      if (String(q.pass) !== MUGALIM_QUPIASOZ) { es.put('qate', String(qate + 1), 600); return zhauap({ok: false, e: 'pass'}); }
-    } else if (String(q.code || '').trim() !== SYNYP_KODY) return zhauap({ok: false, e: 'code'});
+      if (String(q.pass).trim() !== String(MUGALIM_QUPIASOZ).trim()) { es.put('qate', String(qate + 1), 600); return zhauap({ok: false, e: 'pass'}); }
+    }
     const qulyp = LockService.getScriptLock();
     qulyp.waitLock(20000);
-    try { return zhauap(mugalim ? mugalimIsi(q) : oqushyIsi(q)); } finally { qulyp.releaseLock(); }
+    try { return zhauap(mugalim ? mugalimIsi(q) : kodpen(q)); } finally { qulyp.releaseLock(); }
   } catch (x) { return zhauap({ok: false, e: 'error'}); }
 }
 
-function oqushyIsi(q) {
+// Оқушының сыныбын коды бойынша табады
+function kodpen(q) {
+  const k = tek(q.code), c = k && synyptar().find(x => tek(x.code) === k);
+  if (!c) return {ok: false, e: 'code'};
+  if (!c.open) return {ok: false, e: 'closed'};
+  const o = oqushyIsi(q, c);
+  if (o.ok && q.a !== 'board') {
+    o.v = 4; o.cls = c.name;
+    o.topics = taqyryptar().filter(t => !t.cls || t.cls === c.id);
+  }
+  return o;
+}
+
+function oqushyIsi(q, c) {
   if (q.a === 'ping') return {ok: true};
   const id = String(q.id || '');
   if (!/^[A-Z2-9]{10}$/.test(id)) return {ok: false, e: 'id'};
   const p = paraq(), zh = zholdar(p), i = zh.findIndex(r => String(r[0]) === id);
   // Басқа оқушылардың аты-жөні жіберілмейді, тек тақырыбы мен кезеңі
-  if (q.a === 'board') return {ok: true, list: zh.map(r => ({topic: String(r[4]), n: Number(r[5]) || 0, ready: !!r[11], fb: !!r[8], me: String(r[0]) === id}))};
+  if (q.a === 'board') return {ok: true, list: zh.filter(r => sid(r) === c.id).map(r => ({topic: String(r[4]), n: Number(r[5]) || 0, ready: !!r[11], fb: !!r[8], me: String(r[0]) === id}))};
   if (q.a === 'save') {
     if (i < 0 && zh.length >= 500) return {ok: false, e: 'full'};
     if (String(q.data || '').length > 45000) return {ok: false, e: 'big'};
@@ -42,6 +74,7 @@ function oqushyIsi(q) {
     p.getRange(z, 7, 1, 2).setValues([[taza(q.passport, 20000), taza(q.diary, 45000)]]);
     p.getRange(z, 11).setValue(taza(q.data, 45000));
     if (q.ready) p.getRange(z, 12).setValue(1);
+    p.getRange(z, 14, 1, 2).setNumberFormat('@').setValues([[c.name, c.id]]);
     return kuii(p.getRange(z, 1, 1, BAS.length).getValues()[0]);
   }
   if (i < 0) return {ok: false, e: 'none'};
@@ -51,9 +84,14 @@ function oqushyIsi(q) {
 }
 
 function mugalimIsi(q) {
+  if (/^(addclass|editclass|delclass|savetopic|deltopic)$/.test(q.a)) {
+    const e = baptau(q);
+    if (e) return {ok: false, e: e};
+    q = {a: 'list'};
+  }
   const p = paraq(), zh = zholdar(p);
-  if (q.a === 'list') return {ok: true, list: zh.map(r => ({id: String(r[0]), at: r[1] instanceof Date ? r[1].getTime() : 0,
-    name: String(r[2]), topic: String(r[4]), n: Number(r[5]) || 0, ready: !!r[11], fb: !!r[8], ball: String(r[9])}))};
+  if (q.a === 'list') return {ok: true, v: 4, classes: synyptar(), topics: taqyryptar(), list: zh.map(r => ({id: String(r[0]), at: r[1] instanceof Date ? r[1].getTime() : 0,
+    name: String(r[2]), topic: String(r[4]), n: Number(r[5]) || 0, ready: !!r[11], fb: !!r[8], ball: String(r[9]), cls: sid(r)}))};
   const i = zh.findIndex(r => String(r[0]) === String(q.id));
   if (i < 0) return {ok: false, e: 'none'};
   const z = i + 2;
@@ -69,6 +107,80 @@ function mugalimIsi(q) {
   const r = p.getRange(z, 1, 1, BAS.length).getValues()[0], o = kuii(r);
   o.data = String(r[10]); o.name = String(r[2]); o.topic = String(r[4]);
   return o;
+}
+
+// Сынып пен тақырып қосу, өзгерту, өшіру. Қате болса, оның белгісін қайтарады
+function baptau(q) {
+  if (q.a === 'addclass' || q.a === 'editclass' || q.a === 'delclass') {
+    const p = qosymsha(SPARAQ, SBAS), S = synyptar(), i = S.findIndex(x => x.id === String(q.id)), at = taza2(q.name, 40);
+    if (q.a !== 'addclass' && i < 0) return 'none';
+    if (q.a === 'delclass') {
+      if (S[i].id === NEGIZGI || zholdar(paraq()).some(r => sid(r) === S[i].id)) return 'used';
+      if (taqyryptar().some(t => t.cls === S[i].id)) return 'usedt';
+      p.deleteRow(S[i].row);
+      return '';
+    }
+    if (!at) return 'name';
+    if (S.some((x, j) => j !== i && tek(x.name) === tek(at))) return 'dupname';
+    if (q.a === 'editclass') {
+      p.getRange(S[i].row, 2).setNumberFormat('@').setValue(at);
+      p.getRange(S[i].row, 4).setValue(S[i].id === NEGIZGI || q.open ? 1 : 0);
+      const g = paraq();
+      zholdar(g).forEach((r, j) => { if (sid(r) === S[i].id) g.getRange(j + 2, 14, 1, 2).setNumberFormat('@').setValues([[at, S[i].id]]); });
+      return '';
+    }
+    if (S.length >= 50) return 'many';
+    const bos = k => !S.some(x => tek(x.code) === tek(k)) && tek(k) !== tek(MUGALIM_QUPIASOZ);
+    let kod = taza2(q.code, 40);
+    if (kod && tek(kod).length < 6) return 'short';
+    if (kod && !bos(kod)) return 'dupcode';
+    while (!kod || !bos(kod)) kod = tort() + '-' + tort();
+    p.getRange(p.getLastRow() + 1, 1, 1, 4).setNumberFormat('@').setValues([['S' + Date.now().toString(36), at, kod, '1']]);
+    return '';
+  }
+  const p = qosymsha(TPARAQ, TBAS), L = taqyryptar(), i = L.findIndex(x => x.id === String(q.id || ''));
+  if (q.id && i < 0) return 'none';
+  if (q.a === 'deltopic') {
+    if (i < 0) return 'none';
+    p.deleteRow(L[i].row);
+    return '';
+  }
+  const z = [q.area, q.title, q.question, q.measure, q.product, q.tools, q.lvl].map(x => taza2(x, 300)), cls = String(q.cls || '');
+  if (!z[1] || !z[2] || !z[3] || !z[4]) return 'topic';
+  if (cls && !synyptar().some(x => x.id === cls)) return 'none';
+  if (L.some((x, j) => j !== i && tek(x.t[1]) === tek(z[1]) && x.cls === cls)) return 'duptopic';
+  if (i < 0 && L.length >= 200) return 'many';
+  p.getRange(i < 0 ? p.getLastRow() + 1 : L[i].row, 1, 1, TBAS.length).setNumberFormat('@')
+    .setValues([[i < 0 ? 'T' + Date.now().toString(36) : L[i].id].concat(z, cls)]);
+  return '';
+}
+// Негізгі сыныптың коды әрқашан жоғарыдағы SYNYP_KODY-дан алынады
+function synyptar() {
+  const p = qosymsha(SPARAQ, SBAS);
+  if (p.getLastRow() < 2) p.getRange(2, 1, 1, 4).setNumberFormat('@').setValues([[NEGIZGI, 'Негізгі сынып', 'кодтың басында жазылған', '1']]);
+  return oqy(p, 4).map((r, i) => {
+    const id = String(r[0]), n = id === NEGIZGI;
+    return {id: id, name: String(r[1]), code: n ? String(SYNYP_KODY).trim() : String(r[2]), open: n || String(r[3]) === '1', row: i + 2};
+  }).filter(x => x.id);
+}
+function taqyryptar() {
+  return oqy(qosymsha(TPARAQ, TBAS), TBAS.length)
+    .map((r, i) => ({id: String(r[0]), t: r.slice(1, 8).map(String), cls: String(r[8]), row: i + 2})).filter(x => x.id);
+}
+function sid(r) { return String(r[14] || NEGIZGI); }
+function tek(v) { return String(v == null ? '' : v).toLowerCase().replace(/[\s\-–—]/g, ''); }
+function tort() { return String(1000 + Math.floor(Math.random() * 9000)); }
+function taza2(v, max) { return String(v == null ? '' : v).replace(/^[\s=+\-@']+/, '').trim().slice(0, max); }
+function oqy(p, m) {
+  const n = p.getLastRow();
+  return n > 1 ? p.getRange(2, 1, n - 1, m).getValues() : [];
+}
+function qosymsha(at, bas) {
+  const k = SpreadsheetApp.getActiveSpreadsheet();
+  let p = k.getSheetByName(at);
+  if (!p) { p = k.insertSheet(at); p.setFrozenRows(1); }
+  if (p.getLastRow() < 1) p.getRange(1, 1, 1, bas.length).setValues([bas]);
+  return p;
 }
 
 function kuii(r) {
@@ -87,7 +199,7 @@ function paraq() {
   const k = SpreadsheetApp.getActiveSpreadsheet();
   let p = k.getSheetByName(PARAQ);
   if (!p) { p = k.insertSheet(PARAQ); p.setFrozenRows(1); }
-  if (p.getLastRow() < 1 || String(p.getRange(1, 13).getValues()[0][0]) !== BAS[12]) p.getRange(1, 1, 1, BAS.length).setValues([BAS]);
+  if (p.getLastRow() < 1 || String(p.getRange(1, 15).getValues()[0][0]) !== BAS[14]) p.getRange(1, 1, 1, BAS.length).setValues([BAS]);
   return p;
 }
 function zhauap(o) {
